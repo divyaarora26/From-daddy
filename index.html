@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Valentine's Day — My Muse ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Global audio (same across all phases) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg" />
+    Your browser does not support audio playback.
+  </audio>
+
+  <!-- Phase 1: Splash -->
+  <main id="phase1" class="phase active">
+    <div id="fallingFlowers" aria-hidden="true"></div>
+
+    <div class="center-card">
+      <h1 class="title">Happy Valentine's Day<br/><span class="sub">My Muse ❤️</span></h1>
+
+      <div class="bouquet-wrap" aria-hidden="true">
+        <!-- Animated SVG bouquet (blooming) -->
+        <svg class="bouquet" viewBox="0 0 200 240" width="260" height="310" aria-hidden="true">
+          <g id="stems" fill="#2f7a48">
+            <rect x="94" y="140" width="12" height="80" rx="3"/>
+            <rect x="86" y="150" width="12" height="70" rx="3" transform="rotate(-8 92 185)"/>
+            <rect x="108" y="150" width="12" height="70" rx="3" transform="rotate(8 114 185)"/>
+          </g>
+          <g id="wrap">
+            <path d="M40 170 Q100 240 160 170 L120 200 L80 200 Z" fill="#7f2a2a" />
+            <path d="M48 170 Q100 230 152 170 L120 202 L80 202 Z" fill="#c04a4a" opacity="0.9"/>
+          </g>
+          <g id="flowers" transform="translate(0,-20)">
+            <g class="flower" transform="translate(50,90)">
+              <circle class="petal" cx="0" cy="0" r="10" fill="#ff6b9a"/>
+              <circle cx="0" cy="0" r="6" fill="#ffd7ea"/>
+            </g>
+            <g class="flower" transform="translate(82,60)">
+              <circle class="petal" cx="0" cy="0" r="10" fill="#ffd166"/>
+              <circle cx="0" cy="0" r="6" fill="#fff2cf"/>
+            </g>
+            <g class="flower" transform="translate(116,86)">
+              <circle class="petal" cx="0" cy="0" r="10" fill="#ffd1ff"/>
+              <circle cx="0" cy="0" r="6" fill="#fff0ff"/>
+            </g>
+            <g class="flower" transform="translate(98,48)">
+              <circle class="petal" cx="0" cy="0" r="9" fill="#8fe3ff"/>
+              <circle cx="0" cy="0" r="5" fill="#e9fbff"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <button id="toPhase2" class="btn primary">Open</button>
+        <button id="musicToggle" class="btn outline">Play music</button>
+      </div>
+    </div>
+
+    <div class="footer-hint">Tap Open to continue</div>
+  </main>
+
+  <!-- Phase 2: Question -->
+  <section id="phase2" class="phase">
+    <div class="question-card">
+      <h2 class="pixel">Will you be my Valentine?</h2>
+      <p class="soft">I'll be by your side on every adventure — blocks and all.</p>
+      <div class="choice-row">
+        <button id="yesBtn" class="btn yes">Yes</button>
+        <button id="noBtn" class="btn no">No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 4 (fallback when No is clicked) -->
+  <section id="phase4" class="phase">
+    <div class="please-card">
+      <h2 class="pixel">Please say yes mommy 🥺</h2>
+      <p class="soft">I promise big hugs, diamonds (in-game), and lots of love.</p>
+      <div class="choice-row">
+        <button id="pleaseYes" class="btn yes">Yes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 3: Letter / final -->
+  <section id="phase3" class="phase">
+    <div class="letter-scene">
+      <div class="envelope-area">
+        <div class="letter-envelope" id="envelope" role="img" aria-label="Minecraft envelope with pig face">
+          <div class="pig-face" aria-hidden="true">
+            <div class="row"><span class="b"></span><span class="b"></span><span class="p"></span><span class="p"></span><span class="b"></span><span class="b"></span></div>
+            <div class="row"><span class="b"></span><span class="p"></span><span class="p"></span><span class="p"></span><span class="p"></span><span class="b"></span></div>
+            <div class="row"><span class="p"></span><span class="p"></span><span class="n"></span><span class="n"></span><span class="p"></span><span class="p"></span></div>
+            <div class="row"><span class="b"></span><span class="p"></span><span class="p"></span><span class="p"></span><span class="p"></span><span class="b"></span></div>
+          </div>
+
+          <div class="envelope-body">
+            <div class="envelope-flap"></div>
+          </div>
+        </div>
+
+        <div class="letter-page" id="letterPage" aria-hidden="true">
+          <div class="paper-top">
+            <h3 class="pixel">A Letter for Cherry</h3>
+          </div>
+
+          <div class="paper-body">
+            <pre class="letter-text">
+Dear Cherry 
+I love you so much more than i could ever fully explain and being with you is one of the greatest gifts in my life .You mean everything to me. You are incredibly beautiful and absolutely gorgeous inside and out. Love your smile, your eyes and the whole you baby
+Lucky to call you mine
+I love you, always and forever ♾️ 
+Your Daddy</pre>
+          </div>
+
+          <div class="photo-stack">
+            <img src="assets/photo1.jpg" id="photo1" class="photo" alt="photo 1">
+            <img src="assets/photo2.jpg" id="photo2" class="photo" alt="photo 2">
+          </div>
+        </div>
+      </div>
+
+      <div class="final-controls">
+        <button id="replayBtn" class="btn outline">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
